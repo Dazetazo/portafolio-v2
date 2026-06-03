@@ -1,0 +1,121 @@
+.heroSection {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 8rem 1.5rem 4rem 1.5rem;
+  z-index: 1;
+}
+
+.contentWrapper {
+  max-width: 800px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* System Boot Badge */
+.systemTerminal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.05);
+}
+
+.terminalDot {
+  width: 6px;
+  height: 6px;
+  background: #00ff66;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00ff66;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.terminalText {
+  font-family: var(--font-press-start), monospace;
+  font-size: 0.55rem;
+  color: var(--neon-cyan);
+  letter-spacing: 0.05em;
+}
+
+/* Titles */
+.mainTitle {
+  font-size: 3.8rem;
+  color: var(--text-primary);
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+
+@media (max-width: 600px) {
+  .mainTitle {
+    font-size: 2.5rem;
+  }
+}
+
+.subTitle {
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 1.8rem;
+  color: var(--neon-magenta);
+  margin-bottom: 1.75rem;
+  text-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+@media (max-width: 600px) {
+  .subTitle {
+    font-size: 1.3rem;
+  }
+}
+
+.typingText {
+  color: var(--neon-magenta);
+}
+
+.cursor {
+  display: inline-block;
+  color: var(--neon-cyan);
+  animation: cursorBlink 0.8s infinite steps(2);
+}
+
+@keyframes cursorBlink {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.heroDesc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 650px;
+  margin-bottom: 3.5rem;
+}
+
+@media (max-width: 600px) {
+  .heroDesc {
+    font-size: 0.95rem;
+  }
+}
+
+/* CTA Row */
+.ctaRow {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}

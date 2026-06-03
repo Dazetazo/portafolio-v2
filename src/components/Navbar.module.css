@@ -1,0 +1,136 @@
+.navbarHeader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  z-index: 1000;
+  padding: 1rem 1.5rem;
+  background: rgba(8, 8, 15, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.navbarContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.logoSymbol {
+  font-size: 1.4rem;
+  animation: float 2.5s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.logoText {
+  font-family: var(--font-orbitron), sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: var(--neon-cyan);
+  text-shadow: var(--shadow-glow-cyan);
+  letter-spacing: 0.1em;
+}
+
+/* Navigation Links */
+.navbarNav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+@media (max-width: 700px) {
+  .navbarNav {
+    display: none; /* simple hidden on mobile, fallback scroll is still fine */
+  }
+}
+
+.navLink {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-orbitron), sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.navLink:hover {
+  color: var(--neon-cyan);
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--neon-cyan);
+  box-shadow: var(--shadow-glow-cyan);
+  transition: width 0.2s ease;
+}
+
+.navLink:hover::after, .activeLink::after {
+  width: 100%;
+}
+
+.activeLink {
+  color: var(--neon-cyan) !important;
+  text-shadow: var(--shadow-glow-cyan);
+}
+
+/* Audio Control */
+.audioControl {
+  display: flex;
+  align-items: center;
+}
+
+.muteBtn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 1rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.muteBtn:hover {
+  background: rgba(0, 240, 255, 0.05);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+}
+
+.muted {
+  border-color: var(--neon-magenta) !important;
+}
+
+.muted:hover {
+  background: rgba(255, 0, 85, 0.05) !important;
+  box-shadow: 0 0 8px rgba(255, 0, 85, 0.2) !important;
+}

@@ -1,0 +1,379 @@
+.skillsSection {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  text-align: center;
+  color: var(--neon-cyan);
+  text-shadow: var(--shadow-glow-cyan);
+  margin-bottom: 0.25rem;
+}
+
+.sectionSubtitle {
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 4rem;
+}
+
+.statusLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .statusLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Glassmorphism panels */
+.attributesCard, .skillsCard {
+  background: var(--bg-surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.attributesCard:hover {
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: 0 10px 40px rgba(0, 240, 255, 0.1);
+}
+
+.skillsCard:hover {
+  border-color: rgba(255, 0, 85, 0.4);
+  box-shadow: 0 10px 40px rgba(255, 0, 85, 0.1);
+}
+
+/* Character Info Block */
+.characterHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.avatarGlow {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+.avatarInner {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--bg-surface-solid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.profileText {
+  flex-grow: 1;
+}
+
+.charName {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.charClass {
+  font-size: 0.85rem;
+  color: var(--neon-cyan);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.xpBarWrapper {
+  width: 100%;
+}
+
+.xpLabel {
+  font-size: 0.7rem;
+  font-family: var(--font-orbitron), sans-serif;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.xpBarTrack {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.xpBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+  box-shadow: 0 0 8px var(--neon-cyan);
+  transition: width 1s ease-out;
+}
+
+.statsDivider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-color), transparent);
+  margin: 1.5rem 0;
+}
+
+/* Attributes Grid */
+.statsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.statRow {
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.statRow:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.statLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.statShort {
+  font-family: var(--font-orbitron), sans-serif;
+  font-weight: bold;
+  font-size: 0.95rem;
+  width: 40px;
+}
+
+.statFullName {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.statValueWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.statValue {
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  min-width: 50px;
+  text-align: right;
+}
+
+.progressTrack {
+  flex-grow: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Right spellbook layout */
+.tabHeader {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+}
+
+.tabBtn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.6rem 0.25rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.tabBtn:hover {
+  color: var(--neon-cyan);
+  border-color: rgba(0, 240, 255, 0.2);
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.activeTab {
+  color: var(--neon-magenta) !important;
+  border-color: rgba(255, 0, 85, 0.3) !important;
+  background: rgba(255, 0, 85, 0.08) !important;
+  box-shadow: 0 0 8px rgba(255, 0, 85, 0.2);
+}
+
+.spellbookBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  max-height: 230px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.skillNode {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.skillNode:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--neon-cyan);
+}
+
+.selectedNode {
+  background: rgba(255, 0, 85, 0.05) !important;
+  border-color: var(--neon-magenta) !important;
+  box-shadow: 0 0 10px rgba(255, 0, 85, 0.15);
+}
+
+.nodeDetails {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nodeName {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nodeLvl {
+  font-size: 0.7rem;
+  font-family: var(--font-orbitron), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.miniXpTrack {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.miniXpFill {
+  height: 100%;
+  background: var(--neon-cyan);
+  border-radius: 2px;
+}
+
+.selectedNode .miniXpFill {
+  background: var(--neon-magenta);
+}
+
+/* Detail Panel */
+.descriptionPanel {
+  min-height: 120px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.descContent {
+  width: 100%;
+}
+
+.descTitle {
+  font-size: 1.1rem;
+  color: var(--neon-cyan);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.badgeRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.descBadge {
+  border: 1px solid;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.7rem;
+  border-radius: 4px;
+  font-family: var(--font-orbitron), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.descXpText {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.descText {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.placeholderDesc {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
