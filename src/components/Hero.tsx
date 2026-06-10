@@ -6,7 +6,7 @@ import { audioManager } from "@/utils/audio";
 
 export default function Hero() {
   const [subTitle, setSubTitle] = useState("Web Developer");
-  const words = ["Web Developer", "Game Developer", "UI/UX Creator", "Problem Solver"];
+  const words = ["Web Developer", "Game Developer", "Problem Solver"];
   const [wordIdx, setWordIdx] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [text, setText] = useState("");
@@ -54,22 +54,19 @@ export default function Hero() {
       <div className="grid-bg" />
 
       <div className={styles.contentWrapper}>
-        <div className={styles.systemTerminal}>
-          <div className={styles.terminalDot}></div>
-          <span className={styles.terminalText}>SYSTEM BOOT: SUCCESSFUL</span>
-        </div>
+        <h1 className={`${styles.mainTitle} glitch-text`}>Diego Valenzuela</h1>
 
-        <h1 className={`${styles.mainTitle} glitch-text`}>Diego / Dazetazo</h1>
-        
         <h2 className={styles.subTitle}>
           &lt; <span className={styles.typingText}>{text}</span>
           <span className={styles.cursor}>|</span> &gt;
         </h2>
 
         <p className={styles.heroDesc}>
+          {/*
           Bridging high-performance Next.js architectures with immersive 2D/3D in-browser game canvas dynamics.
+          */}
+          My name is Diego Valenzuela and I'm a FrontEnd and VideoGames developer, from Chile
         </p>
-
         {/* CTA Buttons */}
         <div className={styles.ctaRow}>
           <button

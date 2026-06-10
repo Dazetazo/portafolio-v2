@@ -76,7 +76,7 @@ export default function Navbar() {
           onMouseEnter={handleMouseEnter}
         >
           <span className={styles.logoSymbol}>👾</span>
-          <span className={styles.logoText}>DAZETAZO</span>
+          <span className={styles.logoText}>DIEGO VALENZUELA</span>
         </div>
 
         {/* Links */}
